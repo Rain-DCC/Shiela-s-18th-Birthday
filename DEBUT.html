@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiela's 18th Debut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Creative Music Player Floating Bar */
+  .floating-music-bar {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    background: rgba(25, 18, 36, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+  }
+  .floating-music-bar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(138, 43, 226, 0.3);
+  }
+  .music-icon-disc {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8a2be2, #4b0082);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+  }
+  .music-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .music-artist {
+    font-size: 10px;
+    color: #ccc;
+  }
+  .music-play-btn {
+    background: #fff;
+    color: #191224;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.2s ease;
+  }
+  .music-play-btn:hover {
+    background: #e0b0ff;
+  }
+  /* Hidden iframe helper for background audio player */
+  #yt-player-container {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: none;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+    <div class="opening-content">
+        <div class="small-title">You Are Invited To</div>
+        <h1>Shiela's</h1>
+        <h2>Eighteenth</h2>
+        <div class="date-opening">SEPTEMBER 5, 2026 • 5:00 PM</div>
+        <p style="margin-bottom:25px">Will you celebrate this special milestone with me?</p>
+
+        <div class="rsvp-buttons">
+            <button onclick="acceptInvitation()">YES, I'LL BE THERE</button>
+            <button onclick="declineInvitation()">NO, THANK YOU</button>
+        </div>
+
+        <div id="noMessage">
+            <h3>Thank You So Much ♡</h3>
+            <p>Your response has been received.</p>
+        </div>
+    </div>
+</div>
+
+<div id="website">
+
+<section class="hero">
+    <div class="hero-content">
+        <div>AN EVENING OF ELEGANCE</div>
+        <h1>Shiela Apostol</h1>
+        <h2>@18th Birthday Celebration</h2>
+        <div class="hero-date">SEPTEMBER 5, 2026 • 5:00 PM</div>
+    </div>
+    <div class="scroll-down">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section class="intro">
+    <div class="container">
+        <div class="intro-card">
+            <div class="script">With Love & Gratitude</div>
+            <h2 class="section-title">You're Invited</h2>
+            <p class="intro-text">
+                Eighteen years of beautiful memories, wonderful moments, and countless blessings
+                have led to this special day.<br><br>
+                I would be delighted to have you with me as I celebrate this unforgettable milestone.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="countdown-section">
+    <div class="container">
+        <div class="script">Counting Down To</div>
+        <h2 class="section-title">My Special Day</h2>
+        <p>September 5, 2026</p>
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+            <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>MINUTES</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>SECONDS</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="details">
+    <div class="container">
+        <div class="script">Please Save The Date</div>
+        <h2 class="section-title">Event Details</h2>
+        <div class="details-grid">
+            <div class="detail-card"><div class="detail-icon">📅</div><h3>Date</h3><p>Saturday<br>September 5, 2026</p></div>
+            <div class="detail-card"><div class="detail-icon">🕔</div><h3>Time</h3><p>5:00 PM</p></div>
+            <div class="detail-card"><div class="detail-icon">📍</div><h3>Venue</h3><p>Lucky-Real Hall<br>2nd Floor<br>Toril, Davao City</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="dress-code">
+    <div class="container">
+        <div class="script">Dress Code</div>
+        <h2 class="section-title">Come In Your Favorite Shade</h2>
+
+        <div class="dress-box">
+            <p class="dress-message">
+                “I encourage everyone to wear any <span>semi-formal attire</span>
+                with the shades of <span>purple, black, or white.</span>”
+            </p>
+
+            <div class="color-palette">
+                <div class="color-item"><div class="color-circle purple"></div></div>
+                <div class="color-item"><div class="color-circle black"></div></div>
+                <div class="color-item"><div class="color-circle white"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="photos" id="photos">
+    <div class="container">
+        <div class="script">A Glimpse Of The Debutante</div>
+        <h2 class="section-title">My Photoshoot</h2>
+        <p style="max-width:700px;margin:0 auto;line-height:1.8;color:#ccc">
+            A few beautiful moments from my 18th birthday photoshoot.
+        </p>
+
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="assets/photoshoot1.jfif" alt="Shiela photoshoot">
+                <div class="photo-caption">Chapter 18 ✨</div>
+            </div>
+            <div class="photo-card">
+                <img src="assets/photoshoot2.jfif" alt="Shiela photoshoot">
+                <div class="photo-caption">A New Beginning 💜</div>
+            </div>
+            <div class="photo-card">
+                <img src="assets/photoshoot3.jfif" alt="Shiela photoshoot">
+                <div class="photo-caption">Simply Shiela ♡</div>
+            </div>
+            <div class="photo-card">
+                <img src="assets/photoshoot4.jfif" alt="Shiela photoshoot">
+                <div class="photo-caption">Eighteen & Grateful ✨</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="traditions">
+    <div class="container">
+        <div class="script">The Special 18</div>
+        <h2 class="section-title">18 Roses, Candles, Treasures & Bills</h2>
+        <p style="line-height:1.8;max-width:700px;margin:auto">Tap a name to see their special card.</p>
+
+        <div class="tradition-grid">
+            <div class="tradition-card"><div class="icon">🌹</div><h3>18 Roses</h3><p>Celebrating the special people who bring love and joy.</p><div class="names" id="roses"></div></div>
+            <div class="tradition-card"><div class="icon">🕯️</div><h3>18 Candles</h3><p>Lighting the way with wishes, love and inspiration.</p><div class="names" id="candles"></div></div>
+            <div class="tradition-card"><div class="icon">🎁</div><h3>18 Treasures</h3><p>Meaningful gifts and memories.</p><div class="names" id="treasures"></div></div>
+            <div class="tradition-card"><div class="icon">💝</div><h3>18 Bills</h3><p>A special part of the celebration.</p><div class="names" id="bills"></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="location">
+    <div class="container">
+        <div class="script">Find Us</div>
+        <h2 class="section-title">Event Location</h2>
+        <p style="line-height:1.8;color:#ccc">Lucky-Real Hall, 2nd Floor<br>Toril, Davao City</p>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps?q=Lucky-Real%20Hall%20Toril%20Davao%20City&output=embed" loading="lazy" allowfullscreen></iframe>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Lucky-Real+Hall+Toril+Davao+City" target="_blank" class="location-button">
+            📍 OPEN LOCATION IN GOOGLE MAPS
+        </a>
+    </div>
+</section>
+
+<section class="message">
+    <div class="container">
+        <div class="script">A Message From The Debutante</div>
+        <h2 class="section-title">A Night To Remember</h2>
+        <p class="message-text">
+            As I step into a new chapter of my life, I am grateful for every person who has
+            been part of my journey.<br><br>
+            Your presence will make this celebration even more meaningful and memorable.<br><br>
+            I can't wait to celebrate with you!
+        </p>
+        <div class="script" style="font-size:45px">Shiela ♡</div>
+    </div>
+</section>
+
+<section class="confirmation">
+    <div class="container">
+        <div class="confirm-box">
+            <div class="heart">♡</div>
+            <div class="script">Thank You</div>
+            <h2 class="section-title">See You There!</h2>
+            <p>Your RSVP has been confirmed.<br><br>I am so excited to celebrate my 18th birthday with you.</p>
+            <p><strong>September 5, 2026 • 5:00 PM</strong></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="script">Shiela Apostol</div>
+    <p>My Debut • 2026</p>
+</footer>
+
+</div>
+
+<!-- Creative Floating Music Bar -->
+<div class="floating-music-bar">
+    <div class="music-icon-disc">🎵</div>
+    <div class="music-info">
+        <span class="music-title">Lifetime</span>
+        <span class="music-artist">Ben&Ben</span>
+    </div>
+    <button class="music-play-btn" id="toggleMusicBtn" onclick="toggleAudio()">Play</button>
+</div>
+
+<audio id="lifetimeAudio" src="https://cs1.mp3.pm/download/214885880/NStGT3hhb01HVUloSUpsMHdPYVU3Ty8rSlNGK3UrbnFQdmNRYTlLQlFYd1lBTHVzTWRCbGRaMTUyT3ZGb3RIU1VwZEh4YmdaTC8rc2c3cXcveHd4aGxUS0Ftb2ZRaHp5MytWOUZjTmRwSGcycGNWclVzS3gyRGJoWU83Um9CalA/Ben_Ben_-_Lifetime_(mp3.pm).mp3" preload="auto" loop="true" muted="false"></audio>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-icon" id="modalIcon">🌹</div>
+        <div class="modal-category" id="modalCategory">18 Roses</div>
+        <h3 id="modalName">Name</h3>
+        <p id="modalMessage">Thank you for being part of Shiela's special celebration.</p>
+        <button class="close-button" onclick="closeModal()">CLOSE</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  let isPlaying = false;
+  const lifetimeAudio = document.getElementById('lifetimeAudio');
+
+  lifetimeAudio.muted = false;
+  lifetimeAudio.volume = 1.0;
+
+  function toggleAudio() {
+    const btn = document.getElementById('toggleMusicBtn');
+
+    if (!lifetimeAudio) {
+      btn.innerText = 'No audio';
+      return;
+    }
+
+    if (!isPlaying) {
+      lifetimeAudio.muted = false;
+      lifetimeAudio.volume = 1.0;
+      lifetimeAudio.play();
+      btn.innerText = 'Pause';
+      isPlaying = true;
+    } else {
+      lifetimeAudio.pause();
+      btn.innerText = 'Play';
+      isPlaying = false;
+    }
+  }
+
+  const originalAccept = window.acceptInvitation;
+  window.acceptInvitation = function() {
+    if (typeof originalAccept === 'function') originalAccept();
+    if (!isPlaying) {
+      setTimeout(() => toggleAudio(), 300);
+    }
+  };
+</script>
+
+</body>
+</html>

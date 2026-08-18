@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open Debut Page",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "file:///c:/Users/sage/Desktop/COMSELEC/index.html",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}
